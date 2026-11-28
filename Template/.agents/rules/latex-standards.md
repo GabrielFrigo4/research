@@ -7,7 +7,7 @@ always_on: true
 # Diretrizes de LaTeX & Documentação Acadêmica
 
 1. **Congelamento dos Artefatos da IC (Regra Soberana):** Quando a Iniciação Científica for concluída e entregue à instituição, os documentos `latex/proposal.tex`, `latex/report.tex`, `latex/ic.tex`, `latex/monolith.tex`, `latex/poster.tex`, `latex/sections/`, `latex/tables/` e `latex/figures/` devem ser marcados como **congelados**. Após o congelamento, é proibido editar manualmente seu texto, resultados, tabelas ou layout sem ordem explícita do usuário (mantendo apenas `make sync-code` para eventuais correções nos códigos originais da IC). Toda evolução contínua concentra-se em `latex/book.tex`, `latex/book/` e nas famílias editoriais vivas (`cards/`, `minibooks/`, `notebooks/`, `slides/`).
-2. **Compilação Idempotente:** Compilação gerenciada via `latexmk` através do `make latex` ou `make book`.
+2. **Compilação Idempotente (LuaLaTeX / PDF 2.0):** Compilação gerenciada via `latexmk -lualatex` através do `make latex` ou `make book`.
 3. **Sincronização C++ ↔ Apêndices:** Nunca edite apêndices de código manualmente. Sempre altere os arquivos em `implementations/` e execute `make sync-code`.
 4. **Estrutura Modular:** Capítulos isolados em `book/chapters/`, seções da IC em `sections/` e bibliografia BibTeX unificada em `common/references.bib`.
 5. **Clean Code & Tipografia:** Evitar pacotes conflitantes e seguir os padrões tipográficos canônicos da UFABC e da classe `book`.

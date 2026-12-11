@@ -14,7 +14,7 @@
 
 ---
 
-## 🎯 Backlog & Tarefas
+## 📌 Backlog & Próximas Evoluções
 
 - [x] Estruturar [`Template/`](Template/) completo com interface C++23, suíte LaTeX completa (livro, relatórios IC, pôster e famílias editoriais vivas) e pipeline de benchmarks.
 - [x] Implementar pipeline federado de publicação exclusiva de livros (`make build-latex`, `.scripts/discover_books.py`, `latex-pdf.yml` e `release-pdf.yml`).

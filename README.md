@@ -6,7 +6,7 @@
 <div align="center">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![C++23](https://img.shields.io/badge/Language-C++23-00599C?logo=cplusplus&logoColor=white)](Network%20Flow/)
+[![C++23](https://img.shields.io/badge/Language-C++23-00599C?logo=cplusplus&logoColor=white)](<Network Flow/>)
 [![LaTeX](https://img.shields.io/badge/Typesetting-LaTeX-green?logo=latex&logoColor=white)](https://www.latex-project.org/)
 [![DIMACS](https://img.shields.io/badge/Benchmark-DIMACS-orange?logo=databricks&logoColor=white)](http://dimacs.rutgers.edu/)
 [![CI](https://github.com/GabrielFrigo4/research/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFrigo4/research/actions/workflows/ci.yml)
@@ -39,7 +39,7 @@ flowchart TD
 | Componente                            | Foco & Responsabilidade                                                              | Tecnologias Centrais             | Origem / Remoto                                                               |
 | :------------------------------------ | :----------------------------------------------------------------------------------- | :------------------------------- | :---------------------------------------------------------------------------- |
 | [**`Template/`**](Template/)          | Archetype canônico para criar novos repositórios de pesquisa com interface unificada | C++23, LaTeX, POSIX Make         | Diretório versionado no Hub                                                   |
-| [**`Network Flow`**](Network%20Flow/) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX       | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) |
+| [**`Network Flow`**](<Network Flow/>) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX       | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) |
 
 ---
 
@@ -47,7 +47,7 @@ flowchart TD
 
 O pipeline do Hub descobre automaticamente todos os submódulos de pesquisa que implementam o contrato canônico (`Makefile` com alvo `make book` gerando `latex/book.pdf`, ignorando `Template/` e artefatos congelados de IC) e publica exclusivamente os **Livros Monográficos** na página de [Releases do Research](https://github.com/GabrielFrigo4/research/releases/latest):
 
-- 📗 [`network-flow-book.pdf`](https://github.com/GabrielFrigo4/research/releases/latest/download/network-flow-book.pdf) — _Problemas de Fluxos em Redes_ ([`Network Flow/`](Network%20Flow/))
+- 📗 [`network-flow-book.pdf`](https://github.com/GabrielFrigo4/research/releases/latest/download/network-flow-book.pdf) — _Problemas de Fluxos em Redes_ ([`Network Flow/`](<Network Flow/>))
 
 ---
 

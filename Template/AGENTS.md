@@ -27,7 +27,6 @@ Ancore toda decisão na documentação canônica local, consultando nesta ordem:
 
 ## ⚠️ Regras Críticas & Invariantes Soberanas
 
-1. **Isolamento Open Source (`**/Open Source/**`):** Projetos de terceiros sob `Open Source/` (ou `OSS/`) são estritamente somente-leitura para automações globais, formatação, auditoria e templates.
 2. **Bancada vs. Produção, Fallback & Zero-Dirty:**
     - **Resolução da Bancada:** Considere `$WORKSPACE_DIR`, `~/Workspace/` ou o próprio repositório autônomo quando não houver clone de runtime separado.
     - **Proibição de Runtime Sujo:** Nunca edite clones de produção diretamente (`~/.local/share/*`, `/usr/local/share/*`, `~/.config/*`, `~/.emacs.d`, `~/.vim`) nem os symlinks `~/.gemini/config/skills` e `~/.gemini/config/rules` (edite fisicamente na bancada do `Profile`).
@@ -39,7 +38,7 @@ Ancore toda decisão na documentação canônica local, consultando nesta ordem:
     - **SO & Transporte VCS:** Execute nativamente com detecção dinâmica de SO (`uname -s`, diferenças BSD/GNU). Prefira `gh` com fallback SSH no GitHub, SSH (ou `glab`) no GitLab e SSH no `got`, mantendo paridade Git/Got.
     - **Padrões de Código (quando aplicável ao stack):** POSIX `sh` (`#!/usr/bin/env sh`); Makefiles com `.POSIX: .SILENT:`, `MAKEFLAGS += --no-print-directory -s`, `(cd dir && $(MAKE))` e zero `@`; ANSI via `$'\e'` ou `\x1b` (nunca `\033`); redirecionamentos entre aspas (`> "/dev/null" 2>&1`); `if [ "$(id -u)" -ne 0 ]` para `ELEVATE` e `[ "$#" -ge N ] && shift N`; UI via `_ui_*`; refatoração Clean-Break sem legado; simetria de documentação por grupo.
     - **Boy Scout Rule:** Notifique concisamente e corrija desvios proativamente ao detectá-los.
-7. **Propagação Estática Federada (`template:sync` & Híbrido `template:sync:local`):** `make sync-template` no hub `Environment` varre propositalmente `$WORKSPACE_ROOT` (`..`, exceto `Open Source/`/`OSS/`) para propagar os arquivos estáticos de governança a partir de `Template/` (_Single Source of Truth_). Todo arquivo estático gerenciado carrega o cabeçalho `<!-- template:sync -->` (Markdown) ou `# template:sync` (código/configs); blocos locais delimitados (`template:sync:local:start`..`template:sync:local:end` ou `template:sync:local` até EOF) são preservados durante a sincronização híbrida, e remover o marcador de topo congela o arquivo em regime _opt-out_ (com `BOOTSTRAP_SYNC=1` para semeadura inicial).
+7. **Propagação Estática Federada (`template:sync` & Híbrido `template:sync:local`):** `make sync-template` no hub `Environment` varre propositalmente `$WORKSPACE_ROOT` (`..`) para propagar os arquivos estáticos de governança a partir de `Template/` (_Single Source of Truth_). Todo arquivo estático gerenciado carrega o cabeçalho `<!-- template:sync -->` (Markdown) ou `# template:sync` (código/configs); blocos locais delimitados (`template:sync:local:start`..`template:sync:local:end` ou `template:sync:local` até EOF) são preservados durante a sincronização híbrida, e remover o marcador de topo congela o arquivo em regime _opt-out_ (com `BOOTSTRAP_SYNC=1` para semeadura inicial).
 8. **Governança Multi-Agente:** Carregue `multi-agent-orchestration` antes de delegar; proibido acionar `swarm` sem pedido literal `"swarm"` ou polling com `schedule`; use `Model: 'inherit'` (ou tier rápido nativo) com papéis _Master / Worker / Verifier_.
 
 ---
@@ -97,15 +96,14 @@ Subagentes de execução que identificarem qualquer dúvida de escopo, divergên
 
 ## ⚠️ Regras Críticas & Invariantes Soberanas
 
-1. **Soberania e Isolamento de Repositórios OSS (`**/OSS/**`):** Projetos de terceiros sob diretórios `OSS/` são estritamente somente-leitura para operações globais, templates, formatação ou auditoria, só podendo ser editados sob ordem explícita e nominal do usuário e seguindo as regras do upstream.
-2. **Desacoplamento Bancada vs. Produção & Zero-Dirty Invariant:** Nunca edite clones de produção diretamente (`~/.local/share/*`, `~/.config/*`, `~/.emacs.d`, etc.). Edite exclusivamente na bancada em `~/Documents/`, valide localmente (`make test`, `make ci`), comite e envie via `git push`. A produção recebe atualizações exclusivamente via `git pull` e DEVE manter `git status` 100% limpo a todo momento (Invariante Zero-Dirty).
-3. **Hermetismo de Produção (`rm -rf .agents`):** O ecossistema é soberano e independente de ferramentas de IA. Código de produção (scripts, Makefiles, hooks, dotfiles, compiladores) não depende de `.agents/` ou `skills/`. Se o diretório `.agents/` for deletado, o repositório opera com 100% de sua integridade.
-4. **Invariante Out-of-the-Box (`0755` / `0644` / `0700` / `0600`):** O repositório deve funcionar imediatamente após um simples `git clone`, sem etapas manuais pós-clone. Permissões octais canônicas devem estar registradas no Git Index (`0755` para executáveis/scripts/hooks, `0644` para arquivos de configuração e documentação, `0700`/`0600` para Vault e chaves). Scripts devem aplicar self-healing de permissões em tempo de execução.
-5. **Taxonomia Tripartite de Comentários:** O código adota estritamente três categorias:
+1. **Desacoplamento Bancada vs. Produção & Zero-Dirty Invariant:** Nunca edite clones de produção diretamente (`~/.local/share/*`, `~/.config/*`, `~/.emacs.d`, etc.). Edite exclusivamente na bancada de desenvolvimento (`$WORKSPACE_DIR` ou raiz do hub ativo), valide localmente (`make test`, `make ci`), comite e envie via `git push`. A produção recebe atualizações exclusivamente via `git pull` e DEVE manter `git status` 100% limpo a todo momento (Invariante Zero-Dirty).
+2. **Hermetismo de Produção (`rm -rf .agents`):** O ecossistema é soberano e independente de ferramentas de IA. Código de produção (scripts, Makefiles, hooks, dotfiles, compiladores) não depende de `.agents/` ou `skills/`. Se o diretório `.agents/` for deletado, o repositório opera com 100% de sua integridade.
+3. **Invariante Out-of-the-Box (`0755` / `0644` / `0700` / `0600`):** O repositório deve funcionar imediatamente após um simples `git clone`, sem etapas manuais pós-clone. Permissões octais canônicas devem estar registradas no Git Index (`0755` para executáveis/scripts/hooks, `0644` para arquivos de configuração e documentação, `0700`/`0600` para Vault e chaves). Scripts devem aplicar self-healing de permissões em tempo de execução.
+4. **Taxonomia Tripartite de Comentários:** O código adota estritamente três categorias:
     - _Comentários de Sistema:_ PERMITIDOS (shebangs, pragmas, linters).
     - _Comentários Estruturais de 64/32 colunas:_ PERMITIDOS (cabeçalhos de 64 `-` `# ----------------------------------------------------------------`, seções de 32 colunas `### ================================` e `### --------------------------------` com títulos em MAIÚSCULO, réguas de 64 `=` em `.gitignore` `# ================================================================` com títulos em MAIÚSCULO, sem vazamento lateral).
     - _Comentários Explicativos/Narrativos:_ PROIBIDOS em código, arquivos de configuração e blocos de código dentro de Markdowns.
-6. **Portabilidade POSIX, Makefiles Silenciosos & Boy Scout Rule:**
+5. **Portabilidade POSIX, Makefiles Silenciosos & Boy Scout Rule:**
     - Sintaxe estrita POSIX `sh` (`#!/usr/bin/env sh`, sem bashismos).
     - Makefiles silenciosos com `.POSIX: .SILENT:`, `MAKEFLAGS += --no-print-directory -s`, subshells `(cd dir && $(MAKE))` e zero `@` redundante.
     - Sequências ANSI via `$'\e'` ou notação hexadecimal `\x1b` (nunca octal `\033`).
@@ -114,7 +112,7 @@ Subagentes de execução que identificarem qualquer dúvida de escopo, divergên
     - Simetria de escopo e não-assimetria de subgrupo na documentação.
     - Emissão semântica de UI via rotinas canônicas `_ui_*`.
     - **Boy Scout Rule:** Ao identificar qualquer inconformidade com os padrões estabelecidos, notifique concisamente o usuário e aplique a correção de forma proativa.
-7. **Governança Multi-Agente Argos & Invariante de Modelo Explícito:**
+6. **Governança Multi-Agente Argos & Invariante de Modelo Explícito:**
     - _Gatilho Semântico do Argos:_ Ao identificar menção a "Argos", "GM Argos", "gerenciador de agentes", "orquestrador" ou requisições de delegação em subagentes, carregue e siga obrigatoriamente a skill global `argos-multi-agent-orchestrator` (ou a respectiva skill da família Argos) ANTES de invocar qualquer tool de delegação.
     - _Bloqueio de `native_swarm` e Polling via Cron:_ É vedado invocar a tool `swarm` por iniciativa própria (restrita a pedidos com a palavra literal `"swarm"`). É proibido utilizar `schedule` (cron) para monitoramento periódico de agentes.
     - _Invariante de Modelo Explícito:_ Em qualquer chamada de criação ou invocação de subagentes (`invoke_subagent`, `swarm`), é mandatório preencher explicitamente o parâmetro de modelo (`Model: 'flash'` ou `Model: 'flash_lite'`), sendo vedado omiti-lo para evitar herança cega (`inherit`).

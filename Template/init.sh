@@ -16,7 +16,7 @@ _slug="${SLUG:-}"
 _author="${AUTHOR:-Gabriel Frigo}"
 _advisor="${ADVISOR:-Profa. Dra. Orientadora}"
 _year="${YEAR:-$(date +%Y 2> "/dev/null" || printf "2026")}"
-_edital="${EDITAL:-01/2026 PIC/PIBIC/PIBITI/PIBIC-AF}"
+_edital="${EDITAL:-01/${_year} PIC/PIBIC/PIBITI/PIBIC-AF}"
 _github_user="${GITHUB_USER:-GabrielFrigo4}"
 
 _pos_idx=0
@@ -109,7 +109,8 @@ for dirpath, dirnames, filenames in os.walk(root):
 PY
 else
 	find "${_dir}" -type f \( -name "*.md" -o -name "*.tex" -o -name "*.bib" -o -name "Makefile" -o -name ".gitignore" \) -not -path "*/.git/*" | while IFS= read -r _file; do
-		sed -i \
+		_tmp="${_file}.tmp.$$"
+		sed \
 			-e "s|@@RESEARCH-TITLE@@|${_name}|g" \
 			-e "s|@@RESEARCH-SUBTITLE@@|${_subtitle}|g" \
 			-e "s|@@RESEARCH-SLUG@@|${_slug}|g" \
@@ -119,7 +120,7 @@ else
 			-e "s|@@YEAR@@|${_year}|g" \
 			-e "s|@@EDITAL@@|${_edital}|g" \
 			-e "s|@@GITHUB-USER@@|${_github_user}|g" \
-			"${_file}"
+			"${_file}" > "${_tmp}" && mv "${_tmp}" "${_file}"
 	done
 fi
 

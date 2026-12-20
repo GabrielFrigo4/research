@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------
-# Git Ignore: Research Hub
+# Git Ignore: @@RESEARCH-TITLE@@ Research Suite
 # ----------------------------------------------------------------
 
 # ================================================================
@@ -83,6 +83,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 core
+!implementations/core/
+!implementations/core/**
 *.core
 vgcore.*
 
@@ -101,3 +103,42 @@ vgcore.*
 *.asc
 id_rsa*
 id_ed25519*
+
+# ================================================================
+# PROJECT & STACK SPECIFIC ARTIFACTS
+# ================================================================
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.out
+*.app
+*.lib
+*.a
+*.bin
+*.elf
+main
+**/main
+cmake-build-*/
+.clangd/
+*.aux
+*.bbl
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bcf
+*.run.xml
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.pdf
+!materials/**
+!latex/figures/*.pdf
+!latex/figures/**/*.pdf
+!**/figures/*.pdf
+!**/figures/**/*.pdf

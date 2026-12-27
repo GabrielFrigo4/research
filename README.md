@@ -38,10 +38,10 @@ flowchart TD
 
 ## 🧩 Os Componentes do Research
 
-| Componente                            | Foco & Responsabilidade                                                                                                  | Tecnologias Centrais             | Origem / Remoto                                                                                                                               |
-| :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- | :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**`Template/`**](Template/)          | Archetype canônico para criar novos repositórios de pesquisa com interface unificada e site por IC em `Template/site/`   | C++23, LaTeX, POSIX Make, HTML   | Diretório versionado no Hub                                                                                                                   |
-| [**`Network Flow`**](<Network Flow/>) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX                                           | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) • [flow.gabrielfrigo.dev.br](https://flow.gabrielfrigo.dev.br) |
+| Componente                            | Foco & Responsabilidade                                                                                                | Tecnologias Centrais             | Origem / Remoto                                                                                                                              |
+| :------------------------------------ | :--------------------------------------------------------------------------------------------------------------------- | :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**`Template/`**](Template/)          | Archetype canônico para criar novos repositórios de pesquisa com interface unificada e site por IC em `Template/site/` | C++23, LaTeX, POSIX Make, HTML   | Diretório versionado no Hub                                                                                                                  |
+| [**`Network Flow`**](<Network Flow/>) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX                                         | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) • [flow.gabrielfrigo.dev.br](https://flow.gabrielfrigo.dev.br) |
 
 ---
 

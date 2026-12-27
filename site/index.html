@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Research Hub: Pesquisa científica, otimização combinatória e Network Flow (UFABC / PIBIC).">
+  <link rel="canonical" href="https://lab.gabrielfrigo.dev.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Research Hub">
+  <meta property="og:title" content="Research Hub: Otimização Combinatória &amp; Network Flow">
+  <meta property="og:description" content="Orquestrador federado de pesquisa científica, otimização combinatória, implementações em C++23 e documentação em LaTeX (UFABC / PIBIC).">
+  <meta property="og:url" content="https://lab.gabrielfrigo.dev.br/">
+  <meta property="og:image" content="https://lab.gabrielfrigo.dev.br/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Hub: Otimização Combinatória e Network Flow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Hub: Otimização Combinatória &amp; Network Flow">
+  <meta name="twitter:description" content="Orquestrador federado de pesquisa científica, otimização combinatória, implementações em C++23 e documentação em LaTeX (UFABC / PIBIC).">
+  <meta name="twitter:image" content="https://lab.gabrielfrigo.dev.br/og.png">
+  <meta name="twitter:image:alt" content="Research Hub: Otimização Combinatória e Network Flow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>Research Hub: Otimização Combinatória &amp; Network Flow</title>
+  <link rel="stylesheet" href="eco-theme.css">
+  <style>:root { --accent: #c084fc; --accent-rgb: 192, 132, 252; }</style>
+</head>
+<body data-site="lab" data-repo="https://github.com/GabrielFrigo4/research" data-repo-label="GabrielFrigo4/research">
+  <div id="eco-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RESEARCH HUB</span>
+        <span class="brand-sub">lab</span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <a href="#componentes">Componentes</a>
+        <a href="#motores">Motores C++23</a>
+        <a href="#publicacoes">Publicações</a>
+        <a href="#automacao">Automação</a>
+        <a href="https://github.com/GabrielFrigo4/research">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">lab.gabrielfrigo.dev.br &middot; C++23 &middot; LaTeX &middot; DIMACS &middot; UFABC / PIBIC</div>
+      <h1>Pesquisa científica e otimização combinatória.</h1>
+      <p class="hero-lead">
+        Orquestrador federado de investigação acadêmica e matemática aplicada de Gabriel Frigo (UFABC / Edital 01/2025 PIC/PIBIC/PIBITI/PIBIC-AF), orientando projetos rigorosos na interseção entre Ciência da Computação, Teoria dos Grafos e Fluxos em Redes.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/GabrielFrigo4/research/releases/latest/download/network-flow-book.pdf">Baixar network-flow-book.pdf</a>
+        <a class="btn" href="https://github.com/GabrielFrigo4/network-flow">Repositório Network Flow</a>
+        <a class="btn" href="https://github.com/GabrielFrigo4/research">Hub no GitHub</a>
+      </div>
+    </section>
+
+    <section class="section" id="componentes">
+      <div class="section-head">
+        <span class="section-kicker">Estrutura Real</span>
+        <h2>Componentes do Research Hub</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Network Flow</h3>
+            <span class="tag tag-accent">01 // Fluxos em Redes</span>
+          </div>
+          <p>
+            Submódulo principal (<code>GabrielFrigo4/network-flow</code>) dedicado à teoria, algoritmos de fluxo máximo e fluxo de custo mínimo, benchmarks DIMACS, segmentação de imagens e monografia em LaTeX. Orientação de Cristiane Maria Sato (UFABC).
+          </p>
+          <div class="card-meta">
+            <span class="tag">applications</span>
+            <span class="tag">experiments</span>
+            <span class="tag">implementations</span>
+            <span class="tag">latex</span>
+            <span class="tag">materials</span>
+          </div>
+          <div class="card-links">
+            <a class="btn btn-primary btn-sm" data-eco="flow" href="https://flow.gabrielfrigo.dev.br/">Abrir flow.gabrielfrigo.dev.br</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Template/</h3>
+            <span class="tag tag-accent">02 // Archetype</span>
+          </div>
+          <p>
+            Estrutura canônica versionada no Hub para criar novos repositórios de pesquisa com interface POSIX Make unificada, C++23, LaTeX e inicialização via <code>./init.sh --rm</code>. O contrato <code>make book</code> integra automaticamente cada livro às releases federadas.
+          </p>
+          <div class="card-meta">
+            <span class="tag">C++23</span>
+            <span class="tag">LaTeX</span>
+            <span class="tag">POSIX Make</span>
+            <span class="tag">make book</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="motores">
+      <div class="section-head">
+        <span class="section-kicker">Implementações C++23</span>
+        <h2>15 motores algorítmicos de Network Flow</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Fluxo Máximo e Emparelhamento Bipartido</h3>
+            <span class="tag tag-accent">FlowNetwork // 8 algoritmos</span>
+          </div>
+          <p>
+            Abordagens por caminhos aumentantes e pré-fluxo (preflow-push), com validações em CSES, SPOJ, Codeforces, Beecrowd e SBC 2026. Os algoritmos pós-IC expandem exclusivamente o livro monográfico.
+          </p>
+          <div class="card-meta">
+            <span class="tag">Ford-Fulkerson</span>
+            <span class="tag">Edmonds-Karp</span>
+            <span class="tag">Dinic</span>
+            <span class="tag tag-ok">MPM (Pós-IC)</span>
+            <span class="tag">Push Relabel FIFO</span>
+            <span class="tag">Push Relabel Improved</span>
+            <span class="tag tag-ok">Kuhn (Pós-IC)</span>
+            <span class="tag tag-ok">Hopcroft-Karp (Pós-IC)</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Fluxo de Custo Mínimo e Atribuição</h3>
+            <span class="tag tag-accent">CostNetwork // 7 algoritmos</span>
+          </div>
+          <p>
+            Motores para transporte com demanda fixa, caminhos disjuntos de custo mínimo, circulação com limites inferiores e atribuição bipartida ótima.
+          </p>
+          <div class="card-meta">
+            <span class="tag">Cycle Canceling</span>
+            <span class="tag tag-ok">Min-Mean Cycle Canceling</span>
+            <span class="tag tag-ok">Cancel-and-Tighten</span>
+            <span class="tag">SSP (SPFA)</span>
+            <span class="tag">SSP (Dijkstra + Potenciais)</span>
+            <span class="tag">Network Simplex</span>
+            <span class="tag tag-ok">Kuhn-Munkres (Húngaro)</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Segmentação Interativa de Imagens</h3>
+            <span class="tag">Aplicação Prática</span>
+          </div>
+          <p>
+            Software que separa objeto principal e fundo em fotografias usando modelagem de corte mínimo em grafos (Max Flow / Min Cut), validado com o Waterloo Image Segmentation Flow Dataset.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Empacotamento automático (make clip)</h3>
+            <span class="tag">Submissão Online</span>
+          </div>
+          <p>
+            Cada pasta em <code>implementations/problems/</code> oferece <code>make clip</code> via <code>bundle.py</code>, gerando um arquivo C++ autocontido pronto para juízes online (Codeforces, CSES, Beecrowd e SPOJ).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="publicacoes">
+      <div class="section-head">
+        <span class="section-kicker">Biblioteca Federada</span>
+        <h2>Política de ciclo de vida e PDFs em LaTeX</h2>
+        <p class="section-desc">
+          Os 5 artefatos entregues à Iniciação Científica da UFABC estão finalizados e congelados como registro histórico do Edital 01/2025. Toda evolução contínua concentra-se no livro monográfico (<code>book.pdf</code>) e nas quatro famílias editoriais vivas.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artefato</th>
+              <th>Escopo</th>
+              <th>Status</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>book.pdf</code></td>
+              <td>Livro / Pós-IC</td>
+              <td><span class="tag tag-ok">Em Evolução</span></td>
+              <td>Monografia independente em 5 partes e 14 capítulos, reunindo os 15 motores algorítmicos, segmentação de imagens e benchmarks pós-IC.</td>
+            </tr>
+            <tr>
+              <td><code>poster.pdf</code></td>
+              <td>IC (UFABC)</td>
+              <td><span class="tag tag-warn">Finalizado (IC)</span></td>
+              <td>Pôster científico do Simpósio de IC da UFABC (90x120 cm) com galeria de segmentação e resultados DIMACS da IC.</td>
+            </tr>
+            <tr>
+              <td><code>proposal.pdf</code>, <code>report.pdf</code>, <code>ic.pdf</code>, <code>monolith.pdf</code></td>
+              <td>IC (UFABC)</td>
+              <td><span class="tag tag-warn">Finalizado (IC)</span></td>
+              <td>Proposta, relatório formal com assinaturas, versão limpa e arquivo único autossuficiente com os 9 motores originais da IC.</td>
+            </tr>
+            <tr>
+              <td><code>cards/</code>, <code>minibooks/</code>, <code>notebooks/</code>, <code>slides/</code></td>
+              <td>Editorial Vivo</td>
+              <td><span class="tag">Planejado</span></td>
+              <td>9 cards de referência rápida, 6 mini-books monotemáticos (15 a 30 páginas), 3 cadernos ICPC e 4 apresentações Beamer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="automacao">
+      <div class="section-head">
+        <span class="section-kicker">Makefiles .POSIX</span>
+        <h2>Operação do Hub e do submódulo Network Flow</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="code-box">
+            <div class="code-head">
+              <span>Hub // Research</span>
+              <button class="btn btn-sm" type="button" data-copy="cmd-research-hub">Copiar</button>
+            </div>
+            <pre><code id="cmd-research-hub">git clone --recursive "https://github.com/GabrielFrigo4/research.git"
+cd research
+make status
+make books
+make ci</code></pre>
+          </div>
+        </article>
+        <article class="card">
+          <div class="code-box">
+            <div class="code-head">
+              <span>Submódulo // Network Flow</span>
+              <button class="btn btn-sm" type="button" data-copy="cmd-network-flow">Copiar</button>
+            </div>
+            <pre><code id="cmd-network-flow">make setup        # ativa hooks em .githooks/
+make latex        # compila todos os PDFs
+make bench-book   # benchmarks do Livro / Pós-IC
+make impl         # valida sintaxe C++23
+make sync-code    # sincroniza apêndices LaTeX</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="eco-footer-mount"></div>
+  <script src="eco-nav.js" defer></script>
+</body>
+</html>

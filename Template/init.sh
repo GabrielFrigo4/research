@@ -82,7 +82,7 @@ replacements = {
 
 text_exts = {
     ".md", ".tex", ".bib", ".py", ".sh", ".cpp", ".hpp", ".h", ".c",
-    ".yml", ".yaml", ".json", ".txt",
+    ".yml", ".yaml", ".json", ".txt", ".html", ".svg",
 }
 text_names = {"Makefile", ".gitignore", "LICENSE"}
 

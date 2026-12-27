@@ -1,7 +1,9 @@
 # 🔬 @@RESEARCH-TITLE@@
 
-> @@RESEARCH-DESC@@
+> @@RESEARCH-DESC@@<br />
+> 🌐 **Site oficial da IC (convenção):** `https://<slug>.gabrielfrigo.dev.br` (`site/index.html`)
 
+[![Site](https://img.shields.io/badge/Site-@@RESEARCH--SLUG@@.gabrielfrigo.dev.br-0ea5e9?logo=googlechrome&logoColor=white)](https://@@RESEARCH-SLUG@@.gabrielfrigo.dev.br)
 [![C++23](https://img.shields.io/badge/Language-C%2B%2B23-00599C?logo=c%2B%2B&logoColor=white)](implementations/)
 [![LaTeX](https://img.shields.io/badge/Typesetting-LaTeX-green?logo=latex&logoColor=white)](latex/)
 [![UFABC](https://img.shields.io/badge/Instituição-UFABC-darkblue)](https://www.ufabc.edu.br/)
@@ -53,8 +55,11 @@ A documentação oficial da pesquisa é gerada a partir dos códigos-fonte em La
 ├── experiments/                # Drivers C++23, geradores sintéticos e benchmarks
 ├── implementations/            # Motores algorítmicos C++23, testes e problemas
 ├── latex/                      # Livro, relatórios IC, pôster e famílias editoriais
-└── materials/                  # Referências bibliográficas e notas de estudo
+├── materials/                  # Referências bibliográficas e notas de estudo
+└── site/                       # Portal estático da IC (index.html em https://<slug>.gabrielfrigo.dev.br)
 ```
+
+> **Convenção de Site por IC:** Toda nova Iniciação Científica criada a partir deste template deve manter seu portal web estático em `site/index.html`, publicado no subdomínio canônico `https://<slug>.gabrielfrigo.dev.br` (ex.: `https://flow.gabrielfrigo.dev.br`).
 
 ---
 

@@ -1,10 +1,12 @@
 # 🔬 Research Hub
 
 > **Orquestrador Federado de Pesquisa Científica & Otimização Combinatória**<br />
-> _O laboratório de investigação acadêmica e matemática aplicada de Gabriel Frigo (UFABC / PIBIC)._
+> _O laboratório de investigação acadêmica e matemática aplicada de Gabriel Frigo (UFABC / PIBIC)._<br />
+> 🌐 **Site oficial:** [https://lab.gabrielfrigo.dev.br](https://lab.gabrielfrigo.dev.br)
 
 <div align="center">
 
+[![Site](https://img.shields.io/badge/Site-lab.gabrielfrigo.dev.br-0ea5e9?logo=googlechrome&logoColor=white)](https://lab.gabrielfrigo.dev.br)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C++23](https://img.shields.io/badge/Language-C++23-00599C?logo=cplusplus&logoColor=white)](<Network Flow/>)
 [![LaTeX](https://img.shields.io/badge/Typesetting-LaTeX-green?logo=latex&logoColor=white)](https://www.latex-project.org/)
@@ -36,10 +38,10 @@ flowchart TD
 
 ## 🧩 Os Componentes do Research
 
-| Componente                            | Foco & Responsabilidade                                                              | Tecnologias Centrais             | Origem / Remoto                                                               |
-| :------------------------------------ | :----------------------------------------------------------------------------------- | :------------------------------- | :---------------------------------------------------------------------------- |
-| [**`Template/`**](Template/)          | Archetype canônico para criar novos repositórios de pesquisa com interface unificada | C++23, LaTeX, POSIX Make         | Diretório versionado no Hub                                                   |
-| [**`Network Flow`**](<Network Flow/>) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX       | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) |
+| Componente                            | Foco & Responsabilidade                                                                                                  | Tecnologias Centrais             | Origem / Remoto                                                                                                                               |
+| :------------------------------------ | :----------------------------------------------------------------------------------------------------------------------- | :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**`Template/`**](Template/)          | Archetype canônico para criar novos repositórios de pesquisa com interface unificada e site por IC em `Template/site/`   | C++23, LaTeX, POSIX Make, HTML   | Diretório versionado no Hub                                                                                                                   |
+| [**`Network Flow`**](<Network Flow/>) | Teoria, algoritmos (Max Flow & Min-Cost Flow), experimentos e monografia LaTeX                                           | C++23, LaTeX, DIMACS, POSIX Make | [`GabrielFrigo4/network-flow`](https://github.com/GabrielFrigo4/network-flow) • [flow.gabrielfrigo.dev.br](https://flow.gabrielfrigo.dev.br) |
 
 ---
 
@@ -58,7 +60,8 @@ O pipeline do Hub descobre automaticamente todos os submódulos de pesquisa que 
     ```sh
     ./init.sh --rm
     ```
-3. Publique o novo repositório no GitHub e registre-o como submódulo no Hub (`git submodule add`). O contrato `make book` integrará automaticamente o novo livro às [Releases do Research](https://github.com/GabrielFrigo4/research/releases/latest).
+3. Configure a página da IC seguindo a convenção de sites em `Template/site/` (`site/index.html`) para publicação no subdomínio canônico `https://<slug>.gabrielfrigo.dev.br`.
+4. Publique o novo repositório no GitHub e registre-o como submódulo no Hub (`git submodule add`). O contrato `make book` integrará automaticamente o novo livro às [Releases do Research](https://github.com/GabrielFrigo4/research/releases/latest).
 
 ---
 

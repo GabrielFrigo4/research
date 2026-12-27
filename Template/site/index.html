@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="@@RESEARCH-DESC@@">
+  <link rel="canonical" href="https://@@RESEARCH-SLUG@@.gabrielfrigo.dev.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="@@RESEARCH-TITLE@@">
+  <meta property="og:title" content="@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@">
+  <meta property="og:description" content="@@RESEARCH-DESC@@">
+  <meta property="og:url" content="https://@@RESEARCH-SLUG@@.gabrielfrigo.dev.br/">
+  <meta property="og:image" content="https://@@RESEARCH-SLUG@@.gabrielfrigo.dev.br/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@">
+  <meta name="twitter:description" content="@@RESEARCH-DESC@@">
+  <meta name="twitter:image" content="https://@@RESEARCH-SLUG@@.gabrielfrigo.dev.br/og.png">
+  <meta name="twitter:image:alt" content="@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@</title>
+  <link rel="stylesheet" href="eco-theme.css">
+  <style>:root { --accent: #38bdf8; --accent-rgb: 56, 189, 248; }</style>
+</head>
+<body data-site="lab" data-repo="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@" data-repo-label="@@GITHUB-USER@@/@@RESEARCH-SLUG@@">
+  <div id="eco-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>@@RESEARCH-TITLE@@</span>
+        <span class="brand-sub">IC</span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <a href="#resumo">Resumo</a>
+        <a href="#implementacoes">Algoritmos</a>
+        <a href="#experimentos">Experimentos</a>
+        <a href="#materiais">Materiais/LaTeX</a>
+        <a href="#aplicacoes">Aplicações</a>
+        <a data-eco="lab" href="https://lab.gabrielfrigo.dev.br">Research Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="resumo">
+      <div class="hero-kicker">@@RESEARCH-SLUG@@.gabrielfrigo.dev.br &middot; UFABC &middot; Edital @@EDITAL@@</div>
+      <h1>@@RESEARCH-TITLE@@: @@RESEARCH-SUBTITLE@@.</h1>
+      <p class="hero-lead">
+        @@RESEARCH-DESC@@
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@/releases/latest/download/book.pdf">Baixar book.pdf</a>
+        <a class="btn" href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@/releases/latest/download/poster.pdf">Baixar poster.pdf</a>
+        <a class="btn" href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@">Repositório no GitHub</a>
+        <a class="btn" data-eco="lab" href="https://lab.gabrielfrigo.dev.br">Voltar ao Research Hub</a>
+      </div>
+    </section>
+
+    <section class="section" id="implementacoes">
+      <div class="section-head">
+        <span class="section-kicker">implementations/</span>
+        <h2>Algoritmos e implementações em C++23</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Interface Base</h3>
+            <span class="tag tag-accent">Núcleo // implementations/core/</span>
+          </div>
+          <p>
+            Substitua este bloco pela descrição da interface base (por exemplo <code>AlgorithmBase.hpp</code>), estruturas de dados e convenções de compilação em C++23 usadas na pesquisa.
+          </p>
+          <div class="card-meta">
+            <span class="tag">C++23</span>
+            <span class="tag">AlgorithmBase.hpp</span>
+            <span class="tag">smoke_test.cpp</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Motores Implementados</h3>
+            <span class="tag tag-accent">Algoritmos // implementations/algorithms/</span>
+          </div>
+          <p>
+            Liste aqui os algoritmos efetivamente implementados, distinguindo o escopo congelado da Iniciação Científica e eventuais expansões Pós-IC incorporadas ao livro monográfico.
+          </p>
+          <div class="card-meta">
+            <span class="tag">SampleAlgorithm.hpp</span>
+            <span class="tag tag-ok">bundle.py / make clip</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experimentos">
+      <div class="section-head">
+        <span class="section-kicker">experiments/</span>
+        <h2>Experimentos e benchmarks</h2>
+        <p class="section-desc">
+          Documente aqui a metodologia experimental, o driver C++23 (<code>experiments/drivers/runner.cpp</code>), os geradores de instâncias e a separação entre a suíte da IC (<code>make bench-ic</code>) e a suíte do Livro (<code>make bench-book</code>).
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Base / Tabela</th>
+              <th>Escopo</th>
+              <th>Instâncias</th>
+              <th>Métrica</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>latex/tables/table_results.tex</code></td>
+              <td><span class="tag tag-warn">Escopo IC</span></td>
+              <td>Definir</td>
+              <td>Tempo de CPU / Memória</td>
+              <td>Template</td>
+            </tr>
+            <tr>
+              <td><code>latex/book/tables/</code></td>
+              <td><span class="tag tag-ok">Livro / Pós-IC</span></td>
+              <td>Definir</td>
+              <td>Tempo de CPU / Memória</td>
+              <td>Template</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="materiais">
+      <div class="section-head">
+        <span class="section-kicker">latex/ &amp; materials/</span>
+        <h2>Materiais em LaTeX e ciclo de vida documental</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artefato</th>
+              <th>Escopo</th>
+              <th>Status</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@/releases/latest/download/book.pdf"><code>book.pdf</code></a></td>
+              <td>Livro / Pós-IC</td>
+              <td><span class="tag tag-ok">Em Evolução</span></td>
+              <td>Monografia independente estruturada em 5 partes com teoria, implementações e benchmarks.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@/releases/latest/download/poster.pdf"><code>poster.pdf</code></a></td>
+              <td>IC (UFABC)</td>
+              <td><span class="tag tag-warn">Escopo IC</span></td>
+              <td>Pôster científico do Simpósio de IC da UFABC (90x120 cm), congelado após a entrega formal.</td>
+            </tr>
+            <tr>
+              <td><code>proposal.pdf</code>, <code>report.pdf</code>, <code>ic.pdf</code>, <code>monolith.pdf</code></td>
+              <td>IC (UFABC)</td>
+              <td><span class="tag tag-warn">Escopo IC</span></td>
+              <td>Proposta, relatório com folha de assinaturas, versão limpa e monólito para Overleaf.</td>
+            </tr>
+            <tr>
+              <td><code>cards/</code>, <code>minibooks/</code>, <code>notebooks/</code>, <code>slides/</code></td>
+              <td>Editorial Vivo</td>
+              <td><span class="tag">Estrutura pronta</span></td>
+              <td>Cards de 1 página, mini-books monotemáticos, cadernos compactos e apresentações Beamer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="aplicacoes">
+      <div class="section-head">
+        <span class="section-kicker">applications/</span>
+        <h2>Aplicações práticas e automação</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Caso de Uso Principal</h3>
+            <span class="tag tag-accent">Aplicação Prática</span>
+          </div>
+          <p>
+            Descreva aqui uma aplicação prática que consuma os motores de <code>implementations/</code>, indicando entradas, saídas, dataset de validação e instruções de execução.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Comandos principais</h3>
+            <span class="tag">POSIX Make</span>
+          </div>
+          <div class="code-box">
+            <div class="code-head">
+              <span>Makefile</span>
+              <button class="btn btn-sm" type="button" data-copy="cmd-template-make">Copiar</button>
+            </div>
+            <pre><code id="cmd-template-make">make setup        # ativa hooks em .githooks/
+make book         # compila latex/book.pdf
+make latex        # compila os 6 PDFs principais
+make impl         # valida sintaxe C++23
+make test         # executa testes
+make bench-ic     # benchmarks da IC
+make bench-book   # benchmarks do Livro</code></pre>
+          </div>
+        </article>
+      </div>
+      <div class="callout" style="margin-top: 18px;">
+        <strong>Registro da pesquisa:</strong> @@RESEARCH-TITLE@@ &middot; @@AUTHOR@@ &middot; Orientação: @@ADVISOR@@ &middot; @@YEAR@@ &middot; <a href="https://github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@">github.com/@@GITHUB-USER@@/@@RESEARCH-SLUG@@</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="eco-footer-mount"></div>
+  <script src="eco-nav.js" defer></script>
+</body>
+</html>

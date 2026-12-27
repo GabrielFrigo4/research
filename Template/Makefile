@@ -7,7 +7,14 @@ MAKEFLAGS += --no-print-directory -s
 # Makefile: @@RESEARCH-TITLE@@ Research Suite
 # ----------------------------------------------------------------
 
-PYTHON   = python3
+_PY_           = python3
+_PY_Windows_NT = python
+PYTHON        ?= $(_PY_$(OS))
+PY      = $(PYTHON) -B -X utf8
+TASKS   = $(PY) .scripts/tasks
+UI      = $(PY) .scripts/_ui.py
+
+VERSION != $(PY) -c "from pathlib import Path; p=Path('VERSION'); print(p.read_text(encoding='utf-8').strip() if p.exists() else '0.1.0-dev')"
 
 REPEATS ?= 2
 TIMEOUT ?= 16
@@ -24,64 +31,62 @@ WORKERS ?= 1
 all: help
 
 ACTIONS_REPOS = .
-UI            = sh .scripts/ui.sh
 
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	. ./.scripts/ui.sh; \
-	printf "\n  @@RESEARCH-TITLE@@ — Suíte de Pesquisa & Implementações\n"; \
-	_ui_help_sec "Pipelines de Benchmark & Publicação:"; \
-	_ui_help_cmd "bench-publish"    "Benchmark + gera artefatos + compila relatórios (PDFs)"; \
-	_ui_help_cmd "bench-research"   "Pipeline completo: gera instâncias + benchmark + suíte LaTeX"; \
-	_ui_help_cmd "bench-all"        "Benchmark completo + sincronização de tabelas/gráficos"; \
-	_ui_help_cmd "sync-all"         "Sincroniza algoritmos C++, gera artefatos e reconstrói o monólito"; \
-	_ui_help_cmd "check-all"        "Valida headers C++23, compilação de drivers, testes e sync"; \
-	_ui_help_sec "Compilação de Relatórios & Livro:"; \
-	_ui_help_cmd "reports"          "Compila os relatórios da IC (ic.pdf, report.pdf, monolith.pdf, poster.pdf)"; \
-	_ui_help_cmd "latex"            "Compila os 6 documentos principais da suíte LaTeX"; \
-	_ui_help_cmd "book"             "Compila exclusivamente a monografia do livro (book.pdf)"; \
-	_ui_help_cmd "report"           "Compila o relatório formal institucional UFABC (report.pdf)"; \
-	_ui_help_cmd "ic"               "Compila o texto da IC com leitura limpa (ic.pdf)"; \
-	_ui_help_cmd "monolith"         "Gera e compila o monólito autocontido para Overleaf (monolith.pdf)"; \
-	_ui_help_cmd "proposal"         "Compila a proposta do projeto de pesquisa (proposal.pdf)"; \
-	_ui_help_cmd "poster"           "Compila o pôster do Simpósio de IC da UFABC (poster.pdf)"; \
-	_ui_help_sec "Artefatos Editoriais Vivos:"; \
-	_ui_help_cmd "editorial"        "Compila todas as famílias editoriais (cards, minibooks, notebooks, slides)"; \
-	_ui_help_cmd "cards"            "Compila os cards de referência rápida (latex/cards)"; \
-	_ui_help_cmd "minibooks"        "Compila os mini-books monotemáticos (latex/minibooks)"; \
-	_ui_help_cmd "notebooks"        "Compila os cadernos ICPC e Maratona (latex/notebooks)"; \
-	_ui_help_cmd "slides"           "Compila as apresentações Beamer (latex/slides)"; \
-	_ui_help_sec "Módulos de Código & Experimentos:"; \
-	_ui_help_cmd "impl"             "Valida a sintaxe C++23 de todos os headers de algoritmos"; \
-	_ui_help_cmd "apps"             "Compila e executa as aplicações práticas em applications/"; \
-	_ui_help_cmd "exp"              "Compila os drivers executáveis de benchmark"; \
-	_ui_help_cmd "generate"         "Gera instâncias sintéticas de teste"; \
-	_ui_help_cmd "bench"            "Executa todos os benchmarks (IC e Livro)"; \
-	_ui_help_cmd "bench-ic"         "Executa e gera exclusivamente os benchmarks da IC (latex/tables)"; \
-	_ui_help_cmd "bench-book"       "Executa e gera os benchmarks do Livro (latex/book/tables)"; \
-	_ui_help_cmd "bench-smoke"      "Smoke-test rápido de benchmark"; \
-	_ui_help_cmd "bench-artifacts"  "Gera tabelas finais e gráficos para LaTeX"; \
-	_ui_help_sec "Qualidade, Formatação & Git:"; \
-	_ui_help_cmd "test"             "Executa a suíte de testes de algoritmos e aplicações"; \
-	_ui_help_cmd "format"           "Formata códigos C++ (clang-format) e documentação (prettier)"; \
-	_ui_help_cmd "clang-format"     "Formata exclusivamente códigos C++ (.hpp/.cpp)"; \
-	_ui_help_cmd "prettier"         "Formata exclusivamente arquivos Markdown (.md)"; \
-	_ui_help_cmd "sync-code"        "Sincroniza implementações C++ com o LaTeX e monólito"; \
-	_ui_help_cmd "setup"            "Configura os githooks locais e permissões canônicas"; \
-	_ui_help_sec "Limpeza:"; \
-	_ui_help_cmd "clean"            "Limpa artefatos de compilação em todos os submódulos"; \
-	_ui_help_cmd "distclean"        "Expurga tudo incluindo instâncias geradas"; \
-	_ui_help_cmd "clean-results"    "Remove resultados de medições, tabelas e gráficos gerados"; \
-	_ui_help_sec "CI/CD & GitHub Actions:"; \
-	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
-	_ui_help_cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"; \
-	_ui_help_cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
-	_ui_help_cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
-	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
-	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
-	printf '\n'
+	$(UI) help-header "@@RESEARCH-TITLE@@ - Suíte de Pesquisa & Implementações" "(v$(VERSION))"
+	$(UI) help-sec "Pipelines de Benchmark & Publicação:"
+	$(UI) help-cmd "bench-publish"    "Benchmark + gera artefatos + compila relatórios (PDFs)"
+	$(UI) help-cmd "bench-research"   "Pipeline completo: gera instâncias + benchmark + suíte LaTeX"
+	$(UI) help-cmd "bench-all"        "Benchmark completo + sincronização de tabelas/gráficos"
+	$(UI) help-cmd "sync-all"         "Sincroniza algoritmos C++, gera artefatos e reconstrói o monólito"
+	$(UI) help-cmd "check-all"        "Valida headers C++23, compilação de drivers, testes e sync"
+	$(UI) help-sec "Compilação de Relatórios & Livro:"
+	$(UI) help-cmd "reports"          "Compila os relatórios da IC (ic.pdf, report.pdf, monolith.pdf, poster.pdf)"
+	$(UI) help-cmd "latex"            "Compila os 6 documentos principais da suíte LaTeX"
+	$(UI) help-cmd "book"             "Compila exclusivamente a monografia do livro (book.pdf)"
+	$(UI) help-cmd "report"           "Compila o relatório formal institucional UFABC (report.pdf)"
+	$(UI) help-cmd "ic"               "Compila o texto da IC com leitura limpa (ic.pdf)"
+	$(UI) help-cmd "monolith"         "Gera e compila o monólito autocontido para Overleaf (monolith.pdf)"
+	$(UI) help-cmd "proposal"         "Compila a proposta do projeto de pesquisa (proposal.pdf)"
+	$(UI) help-cmd "poster"           "Compila o pôster do Simpósio de IC da UFABC (poster.pdf)"
+	$(UI) help-sec "Artefatos Editoriais Vivos:"
+	$(UI) help-cmd "editorial"        "Compila todas as famílias editoriais (cards, minibooks, notebooks, slides)"
+	$(UI) help-cmd "cards"            "Compila os cards de referência rápida (latex/cards)"
+	$(UI) help-cmd "minibooks"        "Compila os mini-books monotemáticos (latex/minibooks)"
+	$(UI) help-cmd "notebooks"        "Compila os cadernos ICPC e Maratona (latex/notebooks)"
+	$(UI) help-cmd "slides"           "Compila as apresentações Beamer (latex/slides)"
+	$(UI) help-sec "Módulos de Código & Experimentos:"
+	$(UI) help-cmd "impl"             "Valida a sintaxe C++23 de todos os headers de algoritmos"
+	$(UI) help-cmd "apps"             "Compila e executa as aplicações práticas em applications/"
+	$(UI) help-cmd "exp"              "Compila os drivers executáveis de benchmark"
+	$(UI) help-cmd "generate"         "Gera instâncias sintéticas de teste"
+	$(UI) help-cmd "bench"            "Executa todos os benchmarks (IC e Livro)"
+	$(UI) help-cmd "bench-ic"         "Executa e gera exclusivamente os benchmarks da IC (latex/tables)"
+	$(UI) help-cmd "bench-book"       "Executa e gera os benchmarks do Livro (latex/book/tables)"
+	$(UI) help-cmd "bench-smoke"      "Smoke-test rápido de benchmark"
+	$(UI) help-cmd "bench-artifacts"  "Gera tabelas finais e gráficos para LaTeX"
+	$(UI) help-sec "Qualidade, Formatação & Git:"
+	$(UI) help-cmd "test"             "Executa a suíte de testes de algoritmos e aplicações"
+	$(UI) help-cmd "format"           "Formata códigos C++ (clang-format) e documentação (prettier)"
+	$(UI) help-cmd "clang-format"     "Formata exclusivamente códigos C++ (.hpp/.cpp)"
+	$(UI) help-cmd "prettier"         "Formata exclusivamente arquivos Markdown (.md)"
+	$(UI) help-cmd "sync-code"        "Sincroniza implementações C++ com o LaTeX e monólito"
+	$(UI) help-cmd "setup"            "Configura os githooks locais e permissões canônicas"
+	$(UI) help-sec "Limpeza:"
+	$(UI) help-cmd "clean"            "Limpa artefatos de compilação em todos os submódulos"
+	$(UI) help-cmd "distclean"        "Expurga tudo incluindo instâncias geradas"
+	$(UI) help-cmd "clean-results"    "Remove resultados de medições, tabelas e gráficos gerados"
+	$(UI) help-sec "CI/CD & GitHub Actions:"
+	$(UI) help-cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"
+	$(UI) help-cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"
+	$(UI) help-cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"
+	$(UI) help-cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"
+	$(UI) help-cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"
+	$(UI) help-cmd "actions-cancel"   "Cancela todos os runs ativos/travados"
+	$(PY) -c "print()"
 
 ### ================================
 ### BATCH & WORKFLOW COMMANDS
@@ -89,10 +94,10 @@ help:
 bench-all: generate exp bench-pipeline
 
 bench-pipeline: generate exp
-	(cd "experiments" && $(MAKE) WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) run)
-	(cd "experiments" && $(MAKE) tables)
-	(cd "experiments" && $(MAKE) plots)
-	$(PYTHON) .scripts/build_monolith.py
+	$(MAKE) -C experiments WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) run
+	$(MAKE) -C experiments tables
+	$(MAKE) -C experiments plots
+	$(PY) .scripts/build_monolith.py
 
 bench-publish: exp bench-all reports
 
@@ -101,11 +106,11 @@ bench-research: exp bench-all latex
 bench-latex: exp bench-pipeline latex
 
 sync-all: sync-code bench-artifacts
-	$(PYTHON) .scripts/build_monolith.py
+	$(PY) .scripts/build_monolith.py
 
 check-all: impl exp test
-	$(PYTHON) .scripts/sync_listings.py --check
-	$(PYTHON) .scripts/build_monolith.py --check
+	$(PY) .scripts/sync_listings.py --check
+	$(PY) .scripts/build_monolith.py --check
 
 ### ================================
 ### FORMATTING & PRETTIER
@@ -116,145 +121,128 @@ clang-format: format-cpp
 prettier: format-md
 
 format-cpp:
-	find . -type f \( -name "*.hpp" -o -name "*.cpp" -o -name "*.h" -o -name "*.c" \) -not -path "*/.*/*" -exec clang-format -i {} +
+	$(PY) -c "import os, shutil, subprocess, sys; cf = shutil.which('clang-format'); exts = ('.hpp', '.cpp', '.h', '.c'); files = [os.path.join(r, f) for r, dirs, fs in os.walk('.') for f in fs if f.endswith(exts) and (dirs.__setitem__(slice(None), [d for d in dirs if not d.startswith('.')]) or True)]; sys.exit(0 if (not cf or not files) else subprocess.call([cf, '-i', *files]))"
 
 format-md:
-	if command -v prettier > "/dev/null" 2>&1; then \
-		prettier --write "**/*.{md,json,jsonc,yml,yaml,html,css}" --ignore-path .gitignore > "/dev/null" 2>&1 || true; \
-	elif command -v npx > "/dev/null" 2>&1; then \
-		npx --yes prettier --write "**/*.{md,json,jsonc,yml,yaml,html,css}" --ignore-path .gitignore > "/dev/null" 2>&1 || true; \
-	fi
+	$(PY) -c "import shutil, subprocess; cmd = ([shutil.which('prettier')] if shutil.which('prettier') else ([shutil.which('npx'), '--yes', 'prettier'] if shutil.which('npx') else [])); cmd and subprocess.run([*cmd, '--write', '**/*.{md,json,jsonc,yml,yaml,html,css}', '--ignore-path', '.gitignore'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)"
 
 ### ================================
 ### REPO CONFIGURATION & HOOKS
 ### ================================
-setup:
-	git config core.hooksPath .githooks
-	chmod 0755 .githooks/*
+setup: hooks
 
 ### ================================
 ### LATEX SUITE
 ### ================================
 latex:
-	(cd "latex" && $(MAKE) all)
+	$(MAKE) -C latex all
 
 build-latex: sync-code latex
-	mkdir -p dist
-	cp latex/*.pdf dist/
+	$(PY) -c "from pathlib import Path; import shutil; dst = Path('dist'); dst.mkdir(parents=True, exist_ok=True); [shutil.copy2(p, dst / p.name) for p in Path('latex').glob('*.pdf')]"
 
 release-map:
-	printf "latex/book.tex\tbook.pdf\n"
-	printf "latex/ic.tex\tic.pdf\n"
-	printf "latex/monolith.tex\tmonolith.pdf\n"
-	printf "latex/poster.tex\tposter.pdf\n"
-	printf "latex/proposal.tex\tproposal.pdf\n"
-	printf "latex/report.tex\treport.pdf\n"
+	$(PY) -c "print('\n'.join(f'latex/{n}.tex\t{n}.pdf' for n in ('book', 'ic', 'monolith', 'poster', 'proposal', 'report')))"
 
 reports:
-	(cd "latex" && $(MAKE) reports)
+	$(MAKE) -C latex reports
 
 book:
-	(cd "latex" && $(MAKE) book)
+	$(MAKE) -C latex book
 
 report:
-	(cd "latex" && $(MAKE) report)
+	$(MAKE) -C latex report
 
 ic:
-	(cd "latex" && $(MAKE) ic)
+	$(MAKE) -C latex ic
 
 monolith:
-	(cd "latex" && $(MAKE) monolith)
+	$(MAKE) -C latex monolith
 
 proposal:
-	(cd "latex" && $(MAKE) proposal)
+	$(MAKE) -C latex proposal
 
 poster:
-	(cd "latex" && $(MAKE) poster)
+	$(MAKE) -C latex poster
 
 editorial:
-	(cd "latex" && $(MAKE) editorial)
+	$(MAKE) -C latex editorial
 
 cards:
-	(cd "latex" && $(MAKE) cards)
+	$(MAKE) -C latex cards
 
 minibooks:
-	(cd "latex" && $(MAKE) minibooks)
+	$(MAKE) -C latex minibooks
 
 notebooks:
-	(cd "latex" && $(MAKE) notebooks)
+	$(MAKE) -C latex notebooks
 
 slides:
-	(cd "latex" && $(MAKE) slides)
+	$(MAKE) -C latex slides
 
 sync-code:
-	$(PYTHON) .scripts/sync_listings.py
-	$(PYTHON) .scripts/build_monolith.py
+	$(PY) .scripts/sync_listings.py
+	$(PY) .scripts/build_monolith.py
 
 ### ================================
 ### IMPLEMENTATIONS & BENCHMARKS
 ### ================================
 apps:
-	(cd "applications" && $(MAKE) build)
+	$(MAKE) -C applications build
 
 impl:
-	(cd "implementations" && $(MAKE) check)
+	$(MAKE) -C implementations check
 
 exp:
-	(cd "experiments" && $(MAKE) drivers)
+	$(MAKE) -C experiments drivers
 
 generate:
-	(cd "experiments" && $(MAKE) generate)
+	$(MAKE) -C experiments generate
 
 bench: exp
-	(cd "experiments" && $(MAKE) WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) run)
+	$(MAKE) -C experiments WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) run
 
 bench-ic: exp
-	(cd "experiments" && $(MAKE) WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) ic)
+	$(MAKE) -C experiments WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) ic
 
 bench-book: exp
-	(cd "experiments" && $(MAKE) WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) book)
+	$(MAKE) -C experiments WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) book
 
 bench-smoke: exp
-	(cd "experiments" && $(MAKE) bench-smoke)
+	$(MAKE) -C experiments bench-smoke
 
 bench-tables:
-	(cd "experiments" && $(MAKE) tables)
+	$(MAKE) -C experiments tables
 
 bench-plots:
-	(cd "experiments" && $(MAKE) plots)
+	$(MAKE) -C experiments plots
 
 bench-artifacts: bench-tables bench-plots
 
 test:
-	(cd "implementations" && $(MAKE) test)
-	(cd "applications" && $(MAKE) test)
+	$(MAKE) -C implementations test
+	$(MAKE) -C applications test
 
 ### ================================
 ### CLEANING
 ### ================================
 clean:
-	(cd "latex" && $(MAKE) distclean)
-	(cd "applications" && $(MAKE) clean)
-	(cd "implementations" && $(MAKE) clean)
-	(cd "experiments" && $(MAKE) clean)
-	rm -rf .venv bin/ build/ dist/ .tmp/ *.log
-	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".ruff_cache" -exec rm -rf {} + 2> "/dev/null" || true
-	find . -type d -name ".mypy_cache" -exec rm -rf {} + 2> "/dev/null" || true
+	$(MAKE) -C latex distclean
+	$(MAKE) -C applications clean
+	$(MAKE) -C implementations clean
+	$(MAKE) -C experiments clean
+	$(PY) -c "from pathlib import Path; import os, shutil; [shutil.rmtree(p, ignore_errors=True) for p in map(Path, ('.venv', 'bin', 'build', 'dist', '.tmp')) if p.exists()]; [p.unlink(missing_ok=True) for p in Path('.').glob('*.log')]; names = {'__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache'}; [shutil.rmtree(Path(r) / d, ignore_errors=True) for r, dirs, _ in os.walk('.') for d in list(dirs) if d in names]"
 
 clear: clean
 
 distclean: clean
-	(cd "experiments" && $(MAKE) distclean)
+	$(MAKE) -C experiments distclean
 
 clean-results:
-	(cd "experiments" && $(MAKE) clean-results)
+	$(MAKE) -C experiments clean-results
 
 hooks:
 	$(UI) step "Configurando ganchos Git (.githooks)..."
-	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
-	git config core.hooksPath .githooks 2> "/dev/null" || true
+	$(TASKS) hooks .
 	$(UI) ok "core.hooksPath -> .githooks"
 
 ci: test
@@ -264,19 +252,19 @@ ci: test
 ### GITHUB ACTIONS CLI
 ### ================================
 actions:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py summary $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py summary $(ACTIONS_REPOS)
 
 actions-audit:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py audit $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py audit $(ACTIONS_REPOS)
 
 actions-logs:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-failed $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py logs-failed $(ACTIONS_REPOS)
 
 actions-logs-all:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-all $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py logs-all $(ACTIONS_REPOS)
 
 actions-rerun:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py rerun $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py rerun $(ACTIONS_REPOS)
 
 actions-cancel:
-	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)
+	$(PY) .scripts/actions.py cancel $(ACTIONS_REPOS)

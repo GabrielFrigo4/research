@@ -95,7 +95,7 @@ def generate_monolith(check_only: bool = False) -> bool:
             return False
         return True
 
-    output_path.write_text(final_content, encoding="utf-8")
+    output_path.write_text(final_content, encoding="utf-8", newline="\n")
     return True
 
 

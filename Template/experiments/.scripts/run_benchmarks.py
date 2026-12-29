@@ -1,9 +1,29 @@
 #!/usr/bin/env python3
 
 import argparse
+import concurrent.futures
 import csv
 import subprocess
 from pathlib import Path
+
+
+def _run_once(
+    suite: str,
+    bin_path: str,
+    inst: Path,
+    timeout: int,
+) -> list[str] | None:
+    proc = subprocess.run(
+        [bin_path, str(inst)],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=True,
+    )
+    parts = proc.stdout.strip().split(",")
+    if len(parts) == 4:
+        return [suite, inst.stem, *parts]
+    return None
 
 
 def main() -> None:
@@ -17,23 +37,31 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
 
+    if args.repeats < 1:
+        parser.error("--repeats must be >= 1")
+    if args.workers < 1:
+        parser.error("--workers must be >= 1")
+
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     instances = sorted(Path(args.instances_dir).glob("*.dat"))
+    tasks = [inst for inst in instances for _ in range(args.repeats)]
 
-    rows = []
-    for inst in instances:
-        for _ in range(args.repeats):
-            proc = subprocess.run(
-                [args.bin, str(inst)],
-                capture_output=True,
-                text=True,
-                timeout=args.timeout,
-                check=True,
+    rows: list[list[str]] = []
+    if args.workers > 1 and len(tasks) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            results = pool.map(
+                lambda inst: _run_once(args.suite, args.bin, inst, args.timeout),
+                tasks,
             )
-            parts = proc.stdout.strip().split(",")
-            if len(parts) == 4:
-                rows.append([args.suite, inst.stem, *parts])
+            for row in results:
+                if row is not None:
+                    rows.append(row)
+    else:
+        for inst in tasks:
+            row = _run_once(args.suite, args.bin, inst, args.timeout)
+            if row is not None:
+                rows.append(row)
 
     csv_path = out_dir / "results.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:

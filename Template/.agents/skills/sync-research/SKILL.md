@@ -1,6 +1,6 @@
 ---
 name: sync-research
-description: Runbook cognitivo para compilação, testes algorítmicos, sincronização de apêndices LaTeX e rigor terminológico no projeto @@RESEARCH-TITLE@@.
+description: ATIVE ao compilar, testar implementações C++, sincronizar apêndices LaTeX ou revisar rigor terminológico no projeto @@RESEARCH-TITLE@@.
 ---
 
 # 🔄 Sync Research Skill — @@RESEARCH-TITLE@@

@@ -5,7 +5,10 @@
   pdf.setobjcompresslevel(3)
 }
 % =========================================================================
-% PÔSTER CIENTÍFICO (SIMPÓSIO DE INICIAÇÃO CIENTÍFICA UFABC)
+% PÔSTER CIENTÍFICO (TEMPLATE INSTITUCIONAL — EXEMPLO UFABC)
+% Nota: Substitua cores institucionais (ufabcgreen), endereço do campus e
+%       arquivos de logotipo em poster/logos/ (ufabc.png, uscs.png,
+%       cnpq.png, toca.png, background.png) pelos ativos da sua pesquisa.
 % =========================================================================
 \documentclass[final]{article}
 
@@ -85,6 +88,7 @@
         @@RESEARCH-SUBTITLE@@}
     };
 
+    % PLACEHOLDER INSTITUCIONAL: substitua os arquivos em poster/logos/ pelos logotipos do projeto.
     \node[anchor=south] at (66.0cm, -11.8cm) {
         \includegraphics[width=13.0cm, height=10.8cm, keepaspectratio]{ufabc.png}
     };
@@ -92,6 +96,7 @@
         \includegraphics[width=13.0cm, height=10.8cm, keepaspectratio]{uscs.png}
     };
 
+    % PLACEHOLDER INSTITUCIONAL: substitua unidade, instituição e endereço.
     \node[anchor=north, text width=84.8cm, align=center] at (45.0cm, -12.5cm) {
         {\fontsize{31}{37}\selectfont\bfseries @@AUTHOR@@, @@ADVISOR@@}\\[0.2em]
         {\fontsize{28}{33}\selectfont
@@ -103,6 +108,7 @@
         {\fontsize{30}{36}\selectfont\bfseries Apoio:}
     };
 
+    % PLACEHOLDER INSTITUCIONAL: substitua ou remova logotipos de fomento em poster/logos/.
     \node[anchor=center] at (2.7cm, -114.7cm) {
         \includegraphics[height=3.2cm, keepaspectratio]{ufabc.png}
     };

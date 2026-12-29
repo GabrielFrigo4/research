@@ -35,7 +35,7 @@ default: help
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
+	_e="$$(printf '\033')"; \
 	cmd() { printf "    $${_e}[36mmake %-20s$${_e}[0m %s\n" "$$1" "$$2"; }; \
 	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
 	printf "\n  $${_e}[1;37m@@RESEARCH-TITLE@@ LaTeX — Editoração Científica & Relatórios$${_e}[0m\n"; \
@@ -139,7 +139,7 @@ monolith.tex: report.tex report/cover.tex common/header.tex $(SECTIONS) $(APPEND
 	fi
 	if [ ! -f "build/$@" ]; then \
 		printf "%s\n" "[FAIL]"; \
-		grep -A 4 -B 1 '^!' "build/$*.log" >&2 || tail -n 25 "build/$*.log" >&2 || true; \
+		awk '/^!/{found=1; if (prev_n && prev_n > last_n) print prev; print; rem=4; last_n=NR; prev=$$0; prev_n=NR; next} rem>0{print; rem--; last_n=NR} {prev=$$0; prev_n=NR} END{exit(found ? 0 : 1)}' "build/$*.log" >&2 || tail -n 25 "build/$*.log" >&2 || true; \
 		exit 1; \
 	fi
 	cp build/$@ $@

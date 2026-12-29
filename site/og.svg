@@ -2,55 +2,60 @@
   <title id="title">Research Hub: Otimização Combinatória e Network Flow</title>
   <desc id="desc">Orquestrador federado de pesquisa científica em C++23, LaTeX e DIMACS (UFABC / PIBIC).</desc>
   <defs>
-    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.28"/>
-      <stop offset="65%" stop-color="#080b10" stop-opacity="0"/>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#c084fc" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="100%" stop-color="#38e59a"/>
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#202c3d" stroke-width="1" stroke-opacity="0.45"/>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#202c3d" stroke-opacity="0.4" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1200" height="630" fill="#080b10"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="40" y="40" width="1120" height="550" rx="20" fill="#0f141c" fill-opacity="0.82" stroke="#202c3d" stroke-width="1.5"/>
-  <g transform="translate(88, 96)">
-    <rect x="0" y="0" width="44" height="44" rx="10" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.5"/>
-    <text x="22" y="30" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#58a6ff">R</text>
-    <text x="62" y="29" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="2" fill="#e9eff8">RESEARCH HUB</text>
-    <rect x="290" y="6" width="235" height="32" rx="16" fill="#58a6ff" fill-opacity="0.12" stroke="#58a6ff" stroke-opacity="0.4"/>
-    <text x="407" y="27" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#58a6ff">lab.gabrielfrigo.dev.br</text>
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="#0f141c" fill-opacity="0.72" stroke="#202c3d" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="4" rx="2" fill="#c084fc" fill-opacity="0.88"/>
+
+  <!-- Brand badge -->
+  <rect x="88" y="96" width="48" height="48" rx="10" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="112" y="128" text-anchor="middle" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700">R</text>
+  <text x="154" y="117" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">RESEARCH HUB // UFABC PIBIC</text>
+  <text x="154" y="138" fill="#97aac3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">lab.gabrielfrigo.dev.br</text>
+
+  <!-- Title & Subtitle -->
+  <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Research Hub</text>
+  <text x="88" y="318" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5">Pesquisa científica e otimização combinatória.</text>
+  <text x="88" y="378" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">Orquestrador federado de investigação acadêmica, motores em C++23,</text>
+  <text x="88" y="410" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">benchmarks DIMACS e monografias em LaTeX (PIC/PIBIC).</text>
+
+  <!-- Graph motif -->
+  <g transform="translate(920, 118)" opacity="0.62">
+    <line x1="20" y1="54" x2="104" y2="18" stroke="#c084fc" stroke-width="2"/>
+    <line x1="20" y1="54" x2="104" y2="96" stroke="#c084fc" stroke-width="2"/>
+    <line x1="104" y1="18" x2="176" y2="58" stroke="#e9eff8" stroke-opacity="0.7" stroke-width="2"/>
+    <line x1="104" y1="96" x2="176" y2="58" stroke="#e9eff8" stroke-opacity="0.7" stroke-width="2"/>
+    <line x1="104" y1="18" x2="104" y2="96" stroke="#314561" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="20" cy="54" r="9" fill="#0f141c" stroke="#c084fc" stroke-width="2.5"/>
+    <circle cx="104" cy="18" r="7.5" fill="#0f141c" stroke="#c084fc" stroke-width="2"/>
+    <circle cx="104" cy="96" r="7.5" fill="#0f141c" stroke="#c084fc" stroke-width="2"/>
+    <circle cx="176" cy="58" r="9" fill="#0f141c" stroke="#38e59a" stroke-width="2.5"/>
   </g>
-  <g transform="translate(88, 224)">
-    <text x="0" y="0" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="#e9eff8">Pesquisa científica e</text>
-    <text x="0" y="68" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1" fill="url(#accentGrad)">otimização combinatória.</text>
-    <text x="0" y="130" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="24" fill="#93a6bf">Orquestrador federado de investigação acadêmica, motores em C++23,</text>
-    <text x="0" y="164" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="24" fill="#93a6bf">benchmarks DIMACS e monografias em LaTeX (UFABC / PIC/PIBIC).</text>
+
+  <!-- Chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
+    <rect x="88" y="476" width="166" height="34" rx="7" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="171" y="498" fill="#c084fc" text-anchor="middle">15 motores C++23</text>
+    <rect x="266" y="476" width="142" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="337" y="498" fill="#38e59a" text-anchor="middle">Network Flow</text>
+    <rect x="420" y="476" width="120" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="480" y="498" fill="#58a6ff" text-anchor="middle">Template/</text>
+    <rect x="552" y="476" width="128" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="616" y="498" fill="#f5b942" text-anchor="middle">POSIX Make</text>
   </g>
-  <g transform="translate(88, 466)" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16">
-    <rect x="0" y="0" width="166" height="40" rx="8" fill="#131a24" stroke="#314561"/>
-    <text x="83" y="26" text-anchor="middle" fill="#e9eff8">15 motores C++23</text>
-    <rect x="182" y="0" width="150" height="40" rx="8" fill="#131a24" stroke="#38e59a" stroke-opacity="0.45"/>
-    <text x="257" y="26" text-anchor="middle" fill="#38e59a">Network Flow</text>
-    <rect x="348" y="0" width="130" height="40" rx="8" fill="#131a24" stroke="#314561"/>
-    <text x="413" y="26" text-anchor="middle" fill="#e9eff8">Template/</text>
-    <rect x="494" y="0" width="128" height="40" rx="8" fill="#131a24" stroke="#f5b942" stroke-opacity="0.45"/>
-    <text x="558" y="26" text-anchor="middle" fill="#f5b942">POSIX Make</text>
-  </g>
-  <text x="1112" y="544" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" fill="#667992">github.com/GabrielFrigo4/research</text>
-  <g transform="translate(940, 128)" opacity="0.55">
-    <line x1="20" y1="60" x2="110" y2="20" stroke="#58a6ff" stroke-width="2"/>
-    <line x1="20" y1="60" x2="110" y2="105" stroke="#58a6ff" stroke-width="2"/>
-    <line x1="110" y1="20" x2="180" y2="65" stroke="#38e59a" stroke-width="2"/>
-    <line x1="110" y1="105" x2="180" y2="65" stroke="#38e59a" stroke-width="2"/>
-    <line x1="110" y1="20" x2="110" y2="105" stroke="#314561" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <circle cx="20" cy="60" r="10" fill="#0f141c" stroke="#58a6ff" stroke-width="2.5"/>
-    <circle cx="110" cy="20" r="8" fill="#0f141c" stroke="#58a6ff" stroke-width="2"/>
-    <circle cx="110" cy="105" r="8" fill="#0f141c" stroke="#58a6ff" stroke-width="2"/>
-    <circle cx="180" cy="65" r="10" fill="#0f141c" stroke="#38e59a" stroke-width="2.5"/>
-  </g>
+
+  <!-- Footer -->
+  <text x="1112" y="500" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">github.com/GabrielFrigo4/research</text>
+  <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
+  <text x="88" y="564" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Edital 01/2025 PIC/PIBIC/PIBITI/PIBIC-AF // C++23 · LaTeX · DIMACS</text>
+  <text x="1112" y="564" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://lab.gabrielfrigo.dev.br/</text>
 </svg>

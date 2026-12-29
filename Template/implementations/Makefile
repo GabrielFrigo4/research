@@ -21,7 +21,7 @@ all: check
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
+	_e="$$(printf '\033')"; \
 	cmd() { printf "    $${_e}[36mmake %-20s$${_e}[0m %s\n" "$$1" "$$2"; }; \
 	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
 	printf "\n  $${_e}[1;37m@@RESEARCH-TITLE@@ — Módulo de Implementações em C++23$${_e}[0m\n"; \
@@ -39,6 +39,7 @@ help:
 	echo ""
 
 verify: check test
+	_e="$$(printf '\033')"; \
 	printf "\n$${_e}[1;32m==> Todas as implementações foram validadas com sucesso!$${_e}[0m\n\n"
 
 format: format-cpp format-md

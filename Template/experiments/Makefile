@@ -33,7 +33,7 @@ all: ic book
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
+	_e="$$(printf '\033')"; \
 	cmd() { printf "    $${_e}[36mmake %-18s$${_e}[0m %s\n" "$$1" "$$2"; }; \
 	printf "\n  $${_e}[1;37m@@RESEARCH-TITLE@@ — Experimentos & Benchmarks$${_e}[0m\n"; \
 	printf "  ============================================================\n"; \

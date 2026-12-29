@@ -82,7 +82,7 @@ Documento de acompanhamento da pesquisa **@@RESEARCH-TITLE@@**, integrando funda
 | Gerador Sintético          | [`random_instance.py`](./experiments/generators/random_instance.py) |   ✅   | Gerador parametrizado de instâncias de teste.                      |
 | Orquestrador de Benchmarks | [`run_benchmarks.py`](./experiments/.scripts/run_benchmarks.py)     |   ✅   | Coleta estatística separada em `--suite ic` e `--suite book`.      |
 | Gerador de Tabelas LaTeX   | [`generate_tables.py`](./experiments/.scripts/generate_tables.py)   |   ✅   | Exportação `booktabs` para `latex/tables/` e `latex/book/tables/`. |
-| Gerador de Gráficos PDF    | [`plot_charts.py`](./experiments/.scripts/plot_charts.py)           |   ✅   | Curvas de escalabilidade e barras em PDF.                          |
+| Gerador de Gráficos PDF    | [`plot_charts.py`](./experiments/.scripts/plot_charts.py)           | 🟡 Base | Plotagem PDF a partir de `results.csv` (`matplotlib` opcional).    |
 
 ## 🏛️ Histórico Institucional: Iniciação Científica UFABC
 

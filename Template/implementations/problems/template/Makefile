@@ -14,7 +14,6 @@ CXXFLAGS    = $(STACK_FLAG) -std=c++23 -O2
 
 EXE         = ./$(TARGET)$(EXE_EXT)
 
-CLIP        = wl-copy
 BUNDLE      = python3 ../../bundle.py
 
 .PHONY: all run clean clear clip bundle
@@ -34,4 +33,15 @@ bundle:
 	$(BUNDLE) "$(SRC)"
 
 clip:
-	$(BUNDLE) "$(SRC)" | $(CLIP)
+	if command -v wl-copy > "/dev/null" 2>&1; then \
+		$(BUNDLE) "$(SRC)" | wl-copy; \
+	elif command -v xclip > "/dev/null" 2>&1; then \
+		$(BUNDLE) "$(SRC)" | xclip -selection clipboard; \
+	elif command -v xsel > "/dev/null" 2>&1; then \
+		$(BUNDLE) "$(SRC)" | xsel --clipboard --input; \
+	elif command -v pbcopy > "/dev/null" 2>&1; then \
+		$(BUNDLE) "$(SRC)" | pbcopy; \
+	else \
+		printf "%s\n" "Erro: nenhuma ferramenta de clipboard encontrada (wl-copy, xclip, xsel, pbcopy)." >&2; \
+		exit 1; \
+	fi

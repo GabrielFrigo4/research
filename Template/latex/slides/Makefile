@@ -21,7 +21,7 @@ default: help
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
+	_e="$$(printf '\033')"; \
 	cmd() { printf "    $${_e}[36mmake %-14s$${_e}[0m %s\n" "$$1" "$$2"; }; \
 	printf "\n  $${_e}[1;37m@@RESEARCH-TITLE@@ — Apresentações Beamer$${_e}[0m\n"; \
 	printf "  ============================================================\n"; \
@@ -53,7 +53,7 @@ all:
 		fi; \
 		if [ ! -f "build/$${pdf}" ]; then \
 			printf "%s\n" "[FAIL]"; \
-			grep -A 4 -B 1 '^!' "build/$${base}.log" >&2 || tail -n 25 "build/$${base}.log" >&2 || true; \
+			awk '/^!/{found=1; if (prev_n && prev_n > last_n) print prev; print; rem=4; last_n=NR; prev=$$0; prev_n=NR; next} rem>0{print; rem--; last_n=NR} {prev=$$0; prev_n=NR} END{exit(found ? 0 : 1)}' "build/$${base}.log" >&2 || tail -n 25 "build/$${base}.log" >&2 || true; \
 			exit 1; \
 		fi; \
 		cp "build/$${pdf}" "$${pdf}"; \

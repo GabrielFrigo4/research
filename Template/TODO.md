@@ -76,12 +76,12 @@ Documento de acompanhamento da pesquisa **@@RESEARCH-TITLE@@**, integrando funda
 
 # 📊 Bloco V: Validação Experimental e Histórico Institucional
 
-| Ferramenta / Componente    | Código-Fonte                                                        | Status | Descrição                                                          |
-| :------------------------- | :------------------------------------------------------------------ | :----: | :----------------------------------------------------------------- |
-| Driver C++23 de Benchmark  | [`runner.cpp`](./experiments/drivers/runner.cpp)                    |   ✅   | Medição de tempo via `std::chrono::steady_clock`.                  |
-| Gerador Sintético          | [`random_instance.py`](./experiments/generators/random_instance.py) |   ✅   | Gerador parametrizado de instâncias de teste.                      |
-| Orquestrador de Benchmarks | [`run_benchmarks.py`](./experiments/.scripts/run_benchmarks.py)     |   ✅   | Coleta estatística separada em `--suite ic` e `--suite book`.      |
-| Gerador de Tabelas LaTeX   | [`generate_tables.py`](./experiments/.scripts/generate_tables.py)   |   ✅   | Exportação `booktabs` para `latex/tables/` e `latex/book/tables/`. |
+| Ferramenta / Componente    | Código-Fonte                                                        | Status  | Descrição                                                          |
+| :------------------------- | :------------------------------------------------------------------ | :-----: | :----------------------------------------------------------------- |
+| Driver C++23 de Benchmark  | [`runner.cpp`](./experiments/drivers/runner.cpp)                    |   ✅    | Medição de tempo via `std::chrono::steady_clock`.                  |
+| Gerador Sintético          | [`random_instance.py`](./experiments/generators/random_instance.py) |   ✅    | Gerador parametrizado de instâncias de teste.                      |
+| Orquestrador de Benchmarks | [`run_benchmarks.py`](./experiments/.scripts/run_benchmarks.py)     |   ✅    | Coleta estatística separada em `--suite ic` e `--suite book`.      |
+| Gerador de Tabelas LaTeX   | [`generate_tables.py`](./experiments/.scripts/generate_tables.py)   |   ✅    | Exportação `booktabs` para `latex/tables/` e `latex/book/tables/`. |
 | Gerador de Gráficos PDF    | [`plot_charts.py`](./experiments/.scripts/plot_charts.py)           | 🟡 Base | Plotagem PDF a partir de `results.csv` (`matplotlib` opcional).    |
 
 ## 🏛️ Histórico Institucional: Iniciação Científica UFABC
